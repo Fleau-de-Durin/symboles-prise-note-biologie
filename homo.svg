@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   width="63.24741mm"
+   height="54.75988mm"
+   viewBox="0 0 63.24741 54.75988"
+   version="1.1"
+   id="svg1"
+   inkscape:version="1.4.4 (dcaf3e7, 2026-05-05)"
+   sodipodi:docname="homogene.svg"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview1"
+     pagecolor="#505050"
+     bordercolor="#eeeeee"
+     borderopacity="1"
+     inkscape:showpageshadow="0"
+     inkscape:pageopacity="0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#505050"
+     inkscape:document-units="mm"
+     inkscape:zoom="2.7545174"
+     inkscape:cx="128.51616"
+     inkscape:cy="103.28488"
+     inkscape:window-width="1920"
+     inkscape:window-height="991"
+     inkscape:window-x="-9"
+     inkscape:window-y="-9"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="layer1" />
+  <defs
+     id="defs1" />
+  <g
+     inkscape:label="Calque 1"
+     inkscape:groupmode="layer"
+     id="layer1"
+     transform="translate(-118.53334,-113.36968)">
+    <path
+       style="fill:none;stroke:#000000;stroke-width:6.60661;stroke-linecap:square;stroke-dasharray:none;stroke-opacity:1"
+       d="m 178.47744,164.82617 c 1e-5,-0.41039 -0.31975,-2.82911 -0.76466,-4.09144 -0.56054,-1.59043 -1.64006,-3.59418 -2.19573,-4.65867 -1.11924,-2.14415 -2.66192,-3.98898 -4.30716,-5.71699 -2.07282,-2.17709 -4.35411,-4.22029 -6.92794,-5.77325 -2.39035,-1.44225 -5.03002,-2.53381 -7.74301,-3.19227 -1.81069,-0.43947 -5.56952,-0.47545 -5.56952,-0.47545"
+       id="path3"
+       sodipodi:nodetypes="cssaaac" />
+    <path
+       style="fill:none;stroke:#000000;stroke-width:6.60661;stroke-linecap:square;stroke-dasharray:none;stroke-opacity:1"
+       d="m 121.83664,164.82617 c -1e-5,-0.41039 0.31975,-2.82911 0.76466,-4.09144 0.56053,-1.59043 1.64005,-3.59418 2.19571,-4.65867 1.11924,-2.14415 2.66191,-3.98898 4.30714,-5.71699 2.07281,-2.17709 4.35408,-4.22029 6.9279,-5.77325 2.39034,-1.44225 5.02999,-2.53381 7.74296,-3.19227 1.81069,-0.43947 5.5695,-0.47545 5.5695,-0.47545"
+       id="path4"
+       sodipodi:nodetypes="cssaaac" />
+    <circle
+       style="fill:none;stroke:#000000;stroke-width:6.42725;stroke-linecap:square;stroke-dasharray:none;stroke-opacity:1"
+       id="path6"
+       cx="150.00023"
+       cy="125.83403"
+       r="9.2507362" />
+  </g>
+</svg>

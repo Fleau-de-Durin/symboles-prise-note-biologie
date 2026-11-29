@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Symboles pour prise de note rapide en biologie</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+      color: #222;
+      max-width: 980px;
+      margin: 20px auto;
+      padding: 0 15px;
+      background-color: #f4f6f9;
+    }
+
+    h1 { text-align: center; color: #1a365d; margin-bottom: 6px; }
+    .sous-titre {
+      text-align: center;
+      color: #64748b;
+      font-size: 15px;
+      margin-top: 0;
+      margin-bottom: 18px;
+    }
+
+    /* 5. Bloc Remarque repliable */
+    .remarque-box {
+      background: white;
+      padding: 12px 18px;
+      border-radius: 8px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.08);
+      margin-bottom: 18px;
+      border-left: 4px solid #3b82f6;
+    }
+    .remarque-toggle {
+      background: none;
+      border: none;
+      padding: 0;
+      font-size: 15.5px;
+      font-weight: bold;
+      color: #1a365d;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .remarque-toggle:hover { background: none; color: #2563eb; }
+    .remarque-contenu {
+      display: none;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid #e2e8f0;
+      font-size: 14.5px;
+      line-height: 1.6;
+      color: #334155;
+    }
+    .remarque-contenu.ouvert { display: block; }
+
+    .controles, .panneau-edition {
+      background: white;
+      padding: 15px 20px;
+      border-radius: 8px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.08);
+      margin-bottom: 20px;
+    }
+
+    .controles { display: flex; flex-direction: column; gap: 15px; }
+    .ligne-controle { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+    .label-groupe { font-weight: bold; color: #1a365d; min-width: 190px; }
+
+    .option-checkbox {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      color: #334155;
+      cursor: pointer;
+      user-select: none;
+    }
+    .option-checkbox input[type="checkbox"] {
+      width: auto;
+      margin: 0;
+      cursor: pointer;
+    }
+
+    button {
+      padding: 8px 14px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 14px;
+      transition: all 0.2s;
+    }
+
+    button:hover { background: #e2e8f0; }
+    button.actif {
+      background: #1a365d;
+      color: white;
+      border-color: #1a365d;
+      font-weight: bold;
+    }
+    button.primaire {
+      background: #0f766e;
+      color: white;
+      border-color: #0f766e;
+      font-weight: bold;
+    }
+    button.primaire:hover { background: #115e59; }
+
+    .badge-ordre {
+      display: inline-block;
+      background: #38bdf8;
+      color: #0f172a;
+      border-radius: 50%;
+      width: 18px;
+      height: 18px;
+      font-size: 12px;
+      line-height: 18px;
+      text-align: center;
+      margin-right: 6px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: white;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.08);
+    }
+
+    th { background-color: #1a365d; color: white; padding: 12px; text-align: left; }
+    th:first-child { text-align: center; width: 90px; }
+
+    td { border: 1px solid #e2e8f0; padding: 8px 12px; vertical-align: middle; }
+    /* Apparence des symboles dans la 1ère colonne */
+    td.symbole {
+    text-align: center;
+    font-size: 24px;   
+    font-weight: normal;     /* Mettre 'normal' si tu les trouves trop épais */
+    font-family: 'Segoe UI Symbol', 'Cambria Math', sans-serif; /* Police adaptée aux symboles */
+  }
+    .symbole-alt {
+  font-family: 'Noto Sans Symbols 2', 'Segoe UI Symbol', sans-serif;
+  font-size: 24px;
+  font-weight: normal;
+}
+    td.symbole img {
+    height: 22px;          /* Hauteur du SVG */
+    width: auto;
+    vertical-align: middle;
+  }
+    .symbole-smaller img {
+    height: 20px;          /* Hauteur du SVG */
+    width: auto;
+    vertical-align: middle;
+  }
+
+
+    /* Images SVG insérées au milieu du texte (exemples, anecdotes, remarques) */
+    td:not(.symbole) img, .remarque-contenu img {
+      height: 1.0em;           /* 1.2em = 1,2 fois la hauteur du texte environnant */
+      width: auto;
+      vertical-align: -0.2em;  /* Aligne bien le bas du symbole avec la ligne de texte */
+    }
+
+    tr.groupe-niv1 td {
+      background-color: #dbeafe;
+      color: #1e3a8a;
+      font-weight: bold;
+      font-size: 16px;
+      padding: 10px 12px;
+    }
+    tr.groupe-niv2 td {
+      background-color: #eff6ff;
+      color: #1d4ed8;
+      font-weight: bold;
+      font-size: 14px;
+      padding-left: 24px;
+    }
+    tr.groupe-niv3 td {
+      background-color: #f8fafc;
+      color: #475569;
+      font-weight: bold;
+      font-style: italic;
+      font-size: 13px;
+      padding-left: 36px;
+    }
+    tr.groupe-niv4 td {
+      background-color: #ffffff;
+      color: #64748b;
+      font-weight: bold;
+      font-style: italic;
+      font-size: 12.5px;
+      padding-left: 48px;
+    }	
+
+    .panneau-edition { display: none; border-left: 5px solid #0f766e; }
+    .panneau-edition.visible { display: block; }
+
+    .grille-formulaire {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 7px 10px;
+      border: 1px solid #cbd5e1;
+      border-radius: 5px;
+      font-family: inherit;
+      font-size: 13px;
+      box-sizing: border-box;
+    }
+
+    textarea { min-height: 90px; font-family: monospace; }
+    .bloc-outil { margin-top: 16px; padding-top: 14px; border-top: 1px solid #e2e8f0; }
+    .aide { font-size: 12px; color: #64748b; margin-top: 4px; }
+
+    @media print {
+      .controles, .panneau-edition, .remarque-box { display: none; }
+      body { background: white; margin: 0; }
+      tr { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Symboles pour prise de note rapide en biologie</h1>
+   <p class="sous-titre">Thibaud Marmottant</p>
+
+  <!-- 5. PARAGRAPHE REMARQUE REPLIABLE -->
+  <div class="remarque-box">
+    <button type="button" class="remarque-toggle" onclick="basculerRemarque()">
+      <span id="fleche-remarque">▶</span> Remarques
+    </button>
+    <div id="contenu-remarque" class="remarque-contenu">
+	<p>&emsp; • Ce tableau interactif contient l'ensemble de mes symboles de prise de note rapide que j'ai adopté au cours de mes études scientifiques plutôt orientées vers la biologie. Les symboles présents ici sont soit complètement inventés par moi, soit repris à un autre alphabet mais j'ai réinventé leur sens, soit repris à d'autres personnes. N'hésites pas à jouer avec le panneau de contrôle pour modifier l'organisation du tableau !</p>
+	<p>&emsp; • Afin de prendre rapidement des notes il faut mélanger symboles, abbrévations et autres techniques de prise de notes rapide (ex: ne pas écrire les sons voyelles : donc → dc, pour → pr, souvent → svt, ment → mt, etc). Ce tableau ne traite pas des abbrévations, uniquement des symboles.</p>
+	<p>&emsp; • La limite des abbrévations, c’est qu’elles deviennent rapidement ambiguë, et qu’elles ont souvent plusieurs lettres ce qui serait trop long à écrire pour des mots de taille intermédiaires, d'où l'intérêt d'utiliser des symboles. Au début il faut un petit temps pour les apprendre et avoir le réflexe de les utiliser, mais au final le gain de temps en vaut la peine.</p>
+	<p>&emsp; • Un bon symbole doit être non ambigü et remplacer un mot ou une partie de mot que l’on utilise souvent. Il doit être facile à retenir, soit parce qu’on l’utilise souvent, soit grâce à un moyen mnémotechnique (qui a souvent un rapport avec la forme). Il doit faire gagner du temps, donc il doit être rapide à écrire (il faut notamment privilégier les courbes continues aux angles discontinus) et remplacer des mots longs. J'ai minutieusement choisi chacun des symboles présents ici pour prendre tout cela en compte.</p>
+      </ul>
+    </div>
+  </div>
+
+  <!-- PANNEAU ÉDITION (Caché par défaut : ?edit=1 ou Alt+E pour l'ouvrir) -->
+  <div id="panneau-edition" class="panneau-edition">
+    <h2 style="margin-top:0; color:#0f766e; font-size:18px;">Mode Édition (privé)</h2>
+
+    <strong>Ajouter un symbole :</strong>
+    <div class="grille-formulaire" style="margin-top:8px;">
+      <input id="inp-visuel" placeholder='Visuel (ex: <img src="x.svg"> ou x<sup>o</sup>)'>
+      <input id="inp-signification" placeholder="Signification (ex: -tion)">
+      <input id="inp-utilite" type="number" min="1" value="1" placeholder="Utilité (1 = prioritaire)">
+      <input id="inp-type" placeholder="Type (ex: Suffixe, Préfixe, Mot)">
+      <input id="inp-origine" list="liste-origines" placeholder="Origine">
+      <datalist id="liste-origines">
+        <option value="Symbole inventé">
+        <option value="Symbole repris mais signification inventée">
+        <option value="Symbole et signification repris">
+      </datalist>
+      <input id="inp-theme" placeholder="Thème (ex: Biologie cellulaire)">
+      <input id="inp-exemple" placeholder="Exemple d'utilisation (nouvelle colonne)">
+      <input id="inp-anecdote" placeholder="Origine / anecdote">
+      <input id="inp-alphabet" placeholder="Alphabet">
+    </div>
+    <button class="primaire" onclick="ajouterSymboleDepuisFormulaire()">+ Ajouter à la liste</button>
+
+    <!-- Import depuis LibreOffice Calc -->
+    <div class="bloc-outil">
+      <strong>Importer depuis LibreOffice Calc :</strong>
+      <p class="aide">
+        Ordre des colonnes dans Calc : <code>visuel</code>, <code>signification</code>, <code>utilite</code>, <code>type</code>, <code>origine</code>, <code>theme</code>, <code>exemple</code>, <code>anecdote</code>.
+      </p>
+      <div class="ligne-controle" style="margin-bottom:8px;">
+        <input type="file" id="fichier-csv" accept=".csv,.txt" onchange="importerFichierCSV(event)" style="max-width:320px;">
+        <button onclick="importerCollerCalc()">Importer le collage ci-dessous</button>
+      </div>
+      <textarea id="zone-collage-calc" placeholder="Ou colle ici des lignes copiées directement depuis LibreOffice Calc (séparées par tabulation)..."></textarea>
+    </div>
+
+    <!-- Export du code prêt à coller -->
+    <div class="bloc-outil">
+      <strong>Exporter la liste mise à jour (pour sauvegarder dans le fichier HTML) :</strong>
+      <div class="ligne-controle" style="margin:8px 0;">
+        <button onclick="genererExportJSON()">Générer le bloc <code>let symboles</code></button>
+        <button onclick="copierExport()">Copier dans le presse-papiers</button>
+      </div>
+      <textarea id="zone-export" placeholder="Clique sur 'Générer le bloc' après avoir ajouté ou importé des symboles..."></textarea>
+    </div>
+  </div>
+
+  <!-- PANNEAU DE CONTRÔLE -->
+  <div class="controles">
+    <div class="ligne-controle">
+      <span class="label-groupe">1. Tri des symboles :</span>
+      <button id="btn-alpha" onclick="choisirTri('alpha')">Alphabétique</button>
+      <button id="btn-utilite" onclick="choisirTri('utilite')">Par utilité</button>
+    </div>
+
+    <div class="ligne-controle">
+      <span class="label-groupe">2. Regrouper par :</span>
+      <button id="cat-type" onclick="basculerCategorie('type')">Suffixe / Préfixe / Symbole</button>
+      <button id="cat-origine" onclick="basculerCategorie('origine')">Inventé / Repris</button>
+      <button id="cat-theme" onclick="basculerCategorie('theme')">Thèmes</button>
+      <button id="cat-alphabet" onclick="basculerCategorie('alphabet')">Origine</button>
+      <button onclick="reinitialiserCategories()" style="margin-left:auto; color:#dc2626;">Tout décocher</button>
+    </div>
+
+    <!-- 3. Option pour empêcher les sous-catégories dans Suffixes et Préfixes -->
+    <div class="ligne-controle">
+      <span class="label-groupe">3. Options d'affichage :</span>
+      <label class="option-checkbox">
+        <input type="checkbox" id="chk-sans-souscat-affixe" checked onchange="afficherTableau()">
+        Ne pas ajouter de sous-catégories au sein des « Suffixes » et « Préfixes »
+      </label>
+    </div>
+  </div>
+
+  <!-- TABLEAU (4 colonnes : Symbole, Signification, Origine/anecdotes, Exemple) -->
+  <table>
+    <thead>
+      <tr>
+        <th>Symbole</th>
+        <th>Signification</th>
+        <th>Description et moyen mnémotechnique</th>
+        <th>Exemple(s) de combinaisons</th>
+      </tr>
+    </thead>
+    <tbody id="corps-tableau"></tbody>
+  </table>
+
+  <script>
+    // =========================================================================
+    // 1. ORDRE PERSONNALISÉ DES CATÉGORIES
+    // =========================================================================
+    const ORDRE_VALEURS = {
+      origine: [
+        "Symbole inventé",
+        "Symbole repris mais signification inventée",
+        "Symbole et signification repris"
+      ],
+      type: ["Suffixe", "Préfixe", "Mot"],
+      theme: ["Suffixe", "Préfixe", "Divers ou multi-sens", "Biologie moléculaire et biochimie",
+	      "Biologie cellulaire", "Physiologie et biologie des organismes", "Logique et mathématiques",
+	      "Physique-chimie"],
+      alphabet: ["Inventé par moi", "Alphabet phénicien", "Alphabet sudarabique", "Tifinagh / alphabet berbère", "Alphabet cyrillique", "Alphabet hébreu", "Alphabet grec", "Alphabet latin", "Mathématiques", "Biologie", "Physique", "Chimie", "M. Piètre, mon professeur de SVT de BCPST1", "Autre origine"]
+    };
+
+    // =========================================================================
+    // 2. DONNÉES DES SYMBOLES (avec champ "exemple" en plus)
+    // =========================================================================
+    let symboles = []
+
+    // =========================================================================
+    // 3. AFFICHAGE ET TRI HIÉRARCHIQUE (1. Classification par défaut)
+    // =========================================================================
+    let triActuel = 'utilite';
+    let hierarchieCategories = ['type', 'origine', 'theme'];
+
+    const nomsCategories = {
+      type: "Suffixe/Préfixe/Mot",
+      origine: "Inventé/Repris",
+      theme: "Thèmes",
+      alphabet: "Origine"
+    };
+
+    function basculerRemarque() {
+      const contenu = document.getElementById('contenu-remarque');
+      const fleche = document.getElementById('fleche-remarque');
+      const estOuvert = contenu.classList.toggle('ouvert');
+      fleche.textContent = estOuvert ? '▼' : '▶';
+    }
+
+    function choisirTri(mode) {
+      triActuel = mode;
+      document.getElementById('btn-alpha').classList.toggle('actif', mode === 'alpha');
+      document.getElementById('btn-utilite').classList.toggle('actif', mode === 'utilite');
+      afficherTableau();
+    }
+
+    function basculerCategorie(cat) {
+      const index = hierarchieCategories.indexOf(cat);
+      if (index === -1) {
+        hierarchieCategories.push(cat);
+      } else {
+        hierarchieCategories.splice(index, 1);
+      }
+      mettreAJourBoutonsCategories();
+      afficherTableau();
+    }
+
+    function reinitialiserCategories() {
+      hierarchieCategories = [];
+      mettreAJourBoutonsCategories();
+      afficherTableau();
+    }
+
+    function mettreAJourBoutonsCategories() {
+      ['type', 'origine', 'theme', 'alphabet'].forEach(cat => {
+        const btn = document.getElementById('cat-' + cat);
+        const pos = hierarchieCategories.indexOf(cat);
+        if (pos !== -1) {
+          btn.classList.add('actif');
+          btn.innerHTML = `<span class="badge-ordre">${pos + 1}</span>${nomsCategories[cat]}`;
+        } else {
+          btn.classList.remove('actif');
+          btn.innerHTML = nomsCategories[cat];
+        }
+      });
+    }
+
+    function comparerValeurCategorie(cat, valA, valB) {
+      const ordre = ORDRE_VALEURS[cat];
+      if (ordre) {
+        const idxA = ordre.indexOf(valA);
+        const idxB = ordre.indexOf(valB);
+        const rangA = idxA === -1 ? 999 : idxA;
+        const rangB = idxB === -1 ? 999 : idxB;
+        if (rangA !== rangB) return rangA - rangB;
+      }
+      return (valA || "").localeCompare(valB || "", 'fr');
+    }
+
+    function comparerElements(a, b) {
+      for (let cat of hierarchieCategories) {
+        const comp = comparerValeurCategorie(cat, a[cat], b[cat]);
+        if (comp !== 0) return comp;
+      }
+      if (triActuel === 'utilite') {
+        if (a.utilite !== b.utilite) return a.utilite - b.utilite;
+      }
+      const sigA = (a.signification || "").replace(/^-/, '');
+      const sigB = (b.signification || "").replace(/^-/, '');
+      return sigA.localeCompare(sigB, 'fr');
+    }
+
+    // Vérifie si l'élément appartient à "Suffixe" ou "Préfixe"
+    function estSuffixeOuPrefixe(item) {
+      const t = (item.type || "").trim().toLowerCase();
+      return t === "suffixe" || t === "préfixe" || t === "prefixe" || t === "suffixes" || t === "préfixes" || t === "prefixes";
+    }
+
+    // 2. Compte combien de valeurs distinctes existent pour `cat` au sein du même groupe parent
+    function compterValeursDistinctesDansParent(listeTriee, itemCourant, niveau) {
+      const cat = hierarchieCategories[niveau];
+      const valeursDistinctes = new Set();
+
+      for (const el of listeTriee) {
+        let memeParent = true;
+        for (let i = 0; i < niveau; i++) {
+          const catParent = hierarchieCategories[i];
+          if ((el[catParent] || "") !== (itemCourant[catParent] || "")) {
+            memeParent = false;
+            break;
+          }
+        }
+        if (memeParent) {
+          valeursDistinctes.add(el[cat] || "Non classé");
+        }
+      }
+      return valeursDistinctes.size;
+    }
+
+    function afficherTableau() {
+      const tbody = document.getElementById('corps-tableau');
+      tbody.innerHTML = '';
+
+      const bloquerSousCatAffixe = document.getElementById('chk-sans-souscat-affixe').checked;
+      const nbColonnes = 4; // À adapter si tu ajoutes/retires des colonnes dans <thead>
+
+      const listeTriee = [...symboles].sort(comparerElements);
+      let dernieresValeurs = {};
+
+      listeTriee.forEach(item => {
+        const indexType = hierarchieCategories.indexOf('type');
+        const bloquerPourCetItem = bloquerSousCatAffixe && estSuffixeOuPrefixe(item);
+
+        hierarchieCategories.forEach((cat, niveau) => {
+          // 3. Si l'option est cochée et que l'item est Suffixe/Préfixe, on n'affiche pas les sous-catégories après "type"
+          if (bloquerPourCetItem && indexType !== -1 && niveau > indexType) {
+            return;
+          }
+
+          if (item[cat] !== dernieresValeurs[cat]) {
+            for (let i = niveau; i < hierarchieCategories.length; i++) {
+              dernieresValeurs[hierarchieCategories[i]] = null;
+            }
+            dernieresValeurs[cat] = item[cat];
+
+            // 2. N'affiche pas la sous-catégorie si elle est seule au sein de sa catégorie parente
+            if (niveau > 0) {
+              const nbDistinctes = compterValeursDistinctesDansParent(listeTriee, item, niveau);
+              if (nbDistinctes <= 1) {
+                return;
+              }
+            }
+
+            const trGroupe = document.createElement('tr');
+            trGroupe.className = `groupe-niv${niveau + 1}`;
+            trGroupe.innerHTML = `<td colspan="${nbColonnes}">${item[cat] || "Non classé"}</td>`;
+            tbody.appendChild(trGroupe);
+          }
+        });
+
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td class="symbole">${item.visuel}</td>
+          <td>${item.signification}</td>
+          <td>${item.anecdote}</td>
+          <td>${item.exemple || ""}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    // =========================================================================
+    // 4. MODE ÉDITION CACHÉ & IMPORT CALC
+    // =========================================================================
+    function activerModeEditionSiDemande() {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('edit') === '1') {
+        document.getElementById('panneau-edition').classList.add('visible');
+      }
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.altKey && e.key.toLowerCase() === 'e') {
+        document.getElementById('panneau-edition').classList.toggle('visible');
+      }
+    });
+
+    function ajouterSymboleDepuisFormulaire() {
+      const nouveau = {
+        visuel: document.getElementById('inp-visuel').value.trim(),
+        signification: document.getElementById('inp-signification').value.trim(),
+        utilite: parseInt(document.getElementById('inp-utilite').value, 10) || 2,
+        type: document.getElementById('inp-type').value.trim() || "Mot",
+        origine: document.getElementById('inp-origine').value.trim() || "Symbole et signification repris",
+        theme: document.getElementById('inp-theme').value.trim() || "Divers ou multi-sens",
+        exemple: document.getElementById('inp-exemple').value.trim(),
+        anecdote: document.getElementById('inp-anecdote').value.trim(),
+        exemple: document.getElementById('inp-alphabet').value.trim()
+      };
+      if (!nouveau.signification) return alert("Indique au moins une signification.");
+      symboles.push(nouveau);
+      afficherTableau();
+      ['inp-visuel', 'inp-signification', 'inp-theme', 'inp-anecdote', 'inp-exemple'].forEach(id => {
+        document.getElementById(id).value = '';
+      });
+    }
+
+    function decouperLigneCSV(ligne, separateur) {
+      const resultat = [];
+      let courant = '';
+      let entreGuillemets = false;
+
+      for (let i = 0; i < ligne.length; i++) {
+        const ch = ligne[i];
+        if (ch === '"') {
+          if (entreGuillemets && ligne[i + 1] === '"') {
+            courant += '"';
+            i++;
+          } else {
+            entreGuillemets = !entreGuillemets;
+          }
+        } else if (ch === separateur && !entreGuillemets) {
+          resultat.push(courant.trim());
+          courant = '';
+        } else {
+          courant += ch;
+        }
+      }
+      resultat.push(courant.trim());
+      return resultat;
+    }
+
+    function convertirLignesEnSymboles(lignes, separateur) {
+      let ajoutes = 0;
+      lignes.forEach((ligne, index) => {
+        if (!ligne.trim()) return;
+        const cols = decouperLigneCSV(ligne, separateur);
+        if (index === 0 && cols[0].toLowerCase() === 'visuel') return;
+        if (!cols[1]) return;
+
+	// Nettoie les apostrophes/guillemets typographiques de Calc dans la colonne visuel et exemple
+        const nettoyerGuillemets = (texte) => (texte || "").replace(/[’‘]/g, "'").replace(/[“”]/g, '"');
+        const visuelPropre = nettoyerGuillemets(cols[0]);
+        const exemplePropre = nettoyerGuillemets(cols[6]);
+
+        symboles.push({
+          visuel: visuelPropre.endsWith('.svg') ? `<img src="${visuelPropre}">` : visuelPropre,
+          signification: cols[1] || "",
+          utilite: parseInt(cols[2], 10) || 2,
+          type: cols[3] || "Mot",
+          origine: cols[4] || "Symbole et signification repris",
+          theme: cols[5] || "Divers ou multi-sens",
+          exemple: exemplePropre,
+          anecdote: cols[7] || "",
+	  alphabet: cols[8] || ""
+        });
+        ajoutes++;
+      });
+      afficherTableau();
+      alert(`${ajoutes} symbole(s) importé(s).`);
+    }
+
+    function importerFichierCSV(event) {
+      const fichier = event.target.files[0];
+      if (!fichier) return;
+      const lecteur = new FileReader();
+      lecteur.onload = (e) => {
+        const texte = e.target.result;
+        const premiereLigne = texte.split(/\r?\n/)[0] || '';
+        const sep = premiereLigne.includes(';') ? ';' : ',';
+        convertirLignesEnSymboles(texte.split(/\r?\n/), sep);
+      };
+      lecteur.readAsText(fichier, 'UTF-8');
+    }
+
+    function importerCollerCalc() {
+      const texte = document.getElementById('zone-collage-calc').value;
+      if (!texte.trim()) return;
+      convertirLignesEnSymboles(texte.split(/\r?\n/), '\t');
+    }
+
+    function genererExportJSON() {
+      const code = "let symboles = " + JSON.stringify(symboles, null, 2) + ";";
+      document.getElementById('zone-export').value = code;
+    }
+
+    function copierExport() {
+      const zone = document.getElementById('zone-export');
+      if (!zone.value) genererExportJSON();
+      zone.select();
+      document.execCommand('copy');
+      alert("Bloc copié ! Tu peux remplacer 'let symboles = [...];' dans ton fichier HTML.");
+    }
+
+    // Initialisation au chargement
+    activerModeEditionSiDemande();
+    choisirTri(triActuel);
+    mettreAJourBoutonsCategories();
+  </script>
+</body>
+</html>
