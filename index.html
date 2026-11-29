@@ -1,7 +1,11 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
+  	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Symbols+2&family=Noto+Sans:wght@400;700&display=swap" rel="stylesheet">
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>100 symboles de prise de notes rapide en biologie</title>
   <style>
     body {
@@ -280,6 +284,32 @@
       body { background: white; margin: 0; }
       tr { break-inside: avoid; }
     }
+
+	@media (max-width: 640px) {
+  body {
+    padding: 0 8px;
+    font-size: 14px;
+  }
+  h1 {
+    font-size: 22px;
+  }
+  table {
+    table-layout: auto;
+    display: block;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  th:nth-child(1), td.symbole {
+    min-width: 64px;
+    font-size: 20px;
+  }
+  th:nth-child(2) {
+    min-width: 110px;
+  }
+  th:nth-child(3), th:nth-child(4) {
+    min-width: 170px;
+  }
+}
   </style>
 </head>
 <body>
