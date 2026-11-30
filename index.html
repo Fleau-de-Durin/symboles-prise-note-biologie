@@ -288,7 +288,6 @@
 
 	.table-scroll {
   width: 100%;
-  max-width: 100%;
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
 }
@@ -306,7 +305,6 @@
   .label-groupe {
     min-width: auto;
     width: 100%;
-	min-width: 720px;  /* Largeur totale fixe qui force un scroll horizontal propre sans rogner la 4e colonne */
   }
 
   table {
@@ -314,7 +312,7 @@
     width: 680px;
   }
 
-  th:nth-child(1), td.symbole {   /* Gemini voulait aussi augmenter légèrement les valeurs des width des nth-child(1-4)
+  th:nth-child(1), td.symbole {
     width: 62px;
     font-size: 20px;
     padding: 6px 4px;
@@ -333,15 +331,14 @@
     width: 228px;
   }
 
-  /* Empêche l'étirement de largeur quand "Déplier toutes les lignes" est décoché */
-      table:not(.tout-deplie) td:nth-child(3) .cellule-compacte,
-      table:not(.tout-deplie) td:nth-child(4) .cellule-compacte {
-        display: block;
-        max-width: 100%;
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
-      }
+  /* Quand l'option "Déplier toutes les lignes" est décochée sur mobile,
+     on garde une largeur maîtrisée et on coupe proprement sur 1 ligne */
+  table:not(.tout-deplie) .cellule-compacte {
+    max-width: 100%;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
 }
   </style>
 </head>
