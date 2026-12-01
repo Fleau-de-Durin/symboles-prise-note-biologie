@@ -148,6 +148,18 @@
       text-overflow: ellipsis;
       line-height: 1.45;
     }
+
+    /* Cache le retour à la ligne après les virgules tant que la ligne n'est pas dépliée */
+    .cellule-compacte br.sep-exemple {
+ 	 display: none;
+	}
+
+    /* Le réaffiche au survol ou quand "Déplier toutes les lignes" est coché */
+    tbody tr:hover .cellule-compacte br.sep-exemple,
+    table.tout-deplie tbody tr:not([class^="groupe-"]) .cellule-compacte br.sep-exemple {
+	  display: inline;
+	}
+
     /* Texte de la 2e colonne (Signification) en gras */
     tbody tr:not([class^="groupe-"]) td:nth-child(2) {
  	 font-weight: bold;
@@ -350,7 +362,7 @@
   <!-- 5. PARAGRAPHE REMARQUE REPLIABLE -->
   <div class="remarque-box">
     <button type="button" class="remarque-toggle" onclick="basculerRemarque()">
-      <span id="fleche-remarque">▶</span> Remarques
+      <span id="fleche-remarque"><img src="triangle_vers_droite.svg" style='height: 12px;'></span> Remarques
     </button>
     <div id="contenu-remarque" class="remarque-contenu">
 	<p>&emsp; • Ce tableau interactif contient l'ensemble de mes symboles de prise de notes rapide que j'ai adopté au cours de mes études scientifiques orientées vers la biologie. Les symboles présents ici sont soit complètement inventés par moi, soit repris à un autre alphabet mais auquel j'ai réinventé leur sens, soit repris à d'autres personnes. N'hésites pas à jouer avec le panneau de contrôle pour modifier l'organisation du tableau !</p>
@@ -534,24 +546,24 @@
     "alphabet": "Alphabet latin"
   },
   {
-    "visuel": "<img src='trans.svg' style='height: 24px;'>",
+    "visuel": "<span style='font-size: 27px;'>𐤈</span>",
     "signification": "trans",
     "utilite": 6,
     "type": "Préfixe",
     "origine": "Symbole repris mais signification inventée",
     "theme": "Préfixe",
-    "exemple": "<img src=\"trans.svg\" class='sym-bigger1'><span class='symbole-alt2'>°</span> = transition",
+    "exemple": "<span style='font-size: 22px; vertical-align: -0.0em;'>𐤈</span><span class='symbole-alt2'>°</span> = transition",
     "anecdote": "C’est la lettre Teth de l’alphabet phénicien qui signifie roue, qui correspond au theta grec et qui fait le son « t » comme trans. La roue fait penser au voyage, donc au transport.",
     "alphabet": "Alphabet phénicien"
   },
   {
-    "visuel": "<span style=\"font-family: 'Cambria Math', serif;\">µ</span>",
+    "visuel": "<img src=\"micro.svg\">",
     "signification": "micro",
     "utilite": 8,
     "type": "Préfixe",
     "origine": "Symbole et signification repris",
     "theme": "Préfixe",
-    "exemple": "<span style=\"font-family: 'Cambria Math', serif;\"><span class='symbole-alt2' style='font-family: 'Cambria Math', serif;'>µ</span>scope</span> = microscope, &emsp; <span style=\"font-family: 'Cambria Math', serif;\"><span class='symbole-alt2' style='font-family: 'Cambria Math', serif;'>µ</span>tub</span> = microtubule",
+    "exemple": "<img src=\"micro.svg\" style='vertical-align: -0.4em;'><span style=\"font-family: 'Cambria Math', serif;\">scope</span> = microscope, &emsp; <img src=\"micro.svg\" style='vertical-align: -0.4em;'><span style=\"font-family: 'Cambria Math', serif;\">tub</span> = microtubule",
     "anecdote": "C’est la lettre grecque minuscule mu qui correspond au M latin comme micro. Symbole officiel pour les unitées de mesure : µm, µg, µs…",
     "alphabet": "Alphabet grec"
   },
@@ -628,7 +640,7 @@
     "type": "Mot",
     "origine": "Symbole repris mais signification inventée",
     "theme": "Biologie cellulaire",
-    "exemple": "<img src=\"trans.svg\" class='sym-bigger1'><img src=\"membrane.svg\"><sup>R</sup> = transmembranaire",
+    "exemple": "<span style='font-size: 22px; vertical-align: -0.1em;'>𐤈</span><img src=\"membrane.svg\"><sup>R</sup> = transmembranaire",
     "anecdote": "C’est la lettre Mem de l’alphabet phénicien qui correspond au M latin comme membrane (oui elle est apparentée au Mem sudarabique). On dirait un M retourné ou un W accroché à un arc de cercle.",
     "alphabet": "Alphabet phénicien"
   },
@@ -776,13 +788,13 @@
     "alphabet": "M. Piètre, mon professeur de SVT de BCPST1"
   },
   {
-    "visuel": "<span style=\"font-family: 'Liberation Sans', serif;\">П</span>",
+    "visuel": "<img src=\"proteine.svg\" style='height: 18px;'>",
     "signification": "protéine",
     "utilite": 3,
     "type": "Mot",
     "origine": "Symbole repris mais signification inventée",
     "theme": "Biologie moléculaire et biochimie",
-    "exemple": "<span class='symbole-alt2'>П</span> <img src=\"trans.svg\" class='sym-bigger1'><img src=\"membrane.svg\"><sup>R</sup> = protéine transmembranaire",
+    "exemple": "<img src=\"proteine.svg\" style='height: 16px; vertical-align: -0.1em;'> <span style='font-size: 22px; vertical-align: -0.1em;'>𐤈</span><img src=\"membrane.svg\"><sup>R</sup> = protéine transmembranaire",
     "anecdote": "C’est la lettre Pe (pokoi) de l’alphabet cyrillique qui correspond au P latin comme protéine.",
     "alphabet": "Alphabet cyrillique"
   },
@@ -793,40 +805,40 @@
     "type": "Mot",
     "origine": "Symbole repris mais signification inventée",
     "theme": "Biologie moléculaire et biochimie",
-    "exemple": "<span class='symbole-alt2'>𐩴П</span>  = glycoprotéine",
+    "exemple": "<span class='symbole-alt2'>𐩴</span>&thinsp;<img src=\"proteine.svg\" style='height: 16px; vertical-align: -0.03em;'>  = glycoprotéine",
     "anecdote": "C’est la lettre Gimel de l’alphabet sudarabique qui correspond au G latin comme glucose. Pour retenir le sens de la barre, c’est le symbole qu’il faut tracer pour former un rectangle depuis un L.",
     "alphabet": "Alphabet sudarabique"
   },
   {
-    "visuel": "<img src=\"lipide.svg\">",
+    "visuel": "<img src=\"lipide.svg\" style='height: 18px;'>",
     "signification": "lipide",
     "utilite": 7,
     "type": "Mot",
     "origine": "Symbole repris mais signification inventée",
     "theme": "Biologie moléculaire et biochimie",
-    "exemple": "<span class='symbole-alt2'>Ⓟ</span><img src=\"lipide.svg\" class='sym-bigger'> = phospholipide, &emsp; <img src=\"lipide.svg\" class='sym-bigger'><span class='symbole-alt2'>П</span> = lipoprotéine",
+    "exemple": "<span class='symbole-alt2'>Ⓟ</span><img src=\"lipide.svg\" style='height: 16px; vertical-align: 0.0em;'> = phospholipide, &emsp; &emsp; <img src=\"lipide.svg\" style='height: 16px; vertical-align: 0.0em;'>&thinsp;<img src=\"proteine.svg\" style='height: 16px; vertical-align: -0.03em;'> = lipoprotéine",
     "anecdote": "C’est la lettre Lamedh de l’alphabet phénicien qui correspond au L latin comme lipide. On dirait tout simplement un L penché.",
     "alphabet": "Alphabet phénicien"
   },
   {
-    "visuel": "<span style=\"font-family: 'Liberation Sans', serif;\">И</span>",
+    "visuel": "<img src=\"inhibe.svg\"  style='height: 18px;'>",
     "signification": "inhibe / réprime",
     "utilite": 5,
     "type": "Mot",
     "origine": "Symbole repris mais signification inventée",
     "theme": "Divers ou multi-sens",
-    "exemple": "<span class='symbole-alt2'>И°</span> = inhibition / répression",
+    "exemple": "<img src=\"inhibe.svg\"  style='height: 16px;'><span class='symbole-alt2'>°</span> = inhibition / répression",
     "anecdote": "C’est la lettre i (ize) de l’alphabet cyrillique qui correspond au i latin. Ize fait le son « i » comme inhibe et ressemble à un N comme la 2ème lettre de inhibe.",
     "alphabet": "Alphabet cyrillique"
   },
   {
-    "visuel": "<span style=\"font-family: 'Arial', serif;\">π</span>",
+    "visuel": "<img src=\"produit.svg\" style='height: 14px;'>",
     "signification": "produit",
     "utilite": 7,
     "type": "Mot",
     "origine": "Symbole repris mais signification inventée",
     "theme": "Divers ou multi-sens",
-    "exemple": "<span class='symbole-alt2' style=\"font-family: 'Arial', serif;\">π°</span> = production, &emsp; &emsp; &emsp; <span class='symbole-alt2' style=\"font-family: 'Arial', serif;\">π</span><sup>T</sup> = productivité",
+    "exemple": "<img src=\"produit.svg\" style='height: 12px;'><span class='symbole-alt2' style=\"font-family: 'Arial', serif;\">°</span> = production, &emsp; &emsp; &emsp; <img src=\"produit.svg\" style='height: 12px;'><sup>T</sup> = productivité",
     "anecdote": "C’est le pi grec (minuscule mais de taille intermédiaire). Le Pi majuscule représente le produit en maths",
     "alphabet": "Alphabet grec"
   },
@@ -864,13 +876,13 @@
     "alphabet": "Alphabet latin"
   },
   {
-    "visuel": "<img src=\"systeme.svg\">",
+    "visuel": "<img src=\"systeme.svg\" style='height: 18px;'>",
     "signification": "système",
     "utilite": 5.5,
     "type": "Mot",
     "origine": "Symbole repris mais signification inventée",
     "theme": "Divers ou multi-sens",
-    "exemple": "<img src=\"photo.svg\" class='sym-smaller-upper2'><img src=\"systeme.svg\" class='sym-bigger'> = photosystème, &emsp; <img src=\"systeme.svg\" class='sym-bigger'><span style=\"font-family: 'Cambria Math', serif;\">iq</span> = systémique",
+    "exemple": "<img src=\"photo.svg\" class='sym-smaller-upper2'>&thinsp;<img src=\"systeme.svg\" style='height: 18px;'> = photosystème, &emsp; <img src=\"systeme.svg\" style='height: 18px;'><span style=\"font-family: 'Cambria Math', serif;\">iq</span> = systémique",
     "anecdote": "C’est la lettre Samekh de l’alphabet phénicien qui correspond au X latin (oui elle est apparentée au Samekh sudarabique). Elle correspond au son « s » comme système et les 3 lignes rappelle un peu la silhouette d’un système mathématique de 3 équations.",
     "alphabet": "Alphabet phénicien"
   },
@@ -886,13 +898,13 @@
     "alphabet": "Alphabet grec"
   },
   {
-    "visuel": "ש",
+    "visuel": "<img src=\"forme.svg\" style='height: 14px;'>",
     "signification": "forme",
     "utilite": 3,
     "type": "Mot",
     "origine": "Symbole repris mais signification inventée",
     "theme": "Divers ou multi-sens",
-    "exemple": "<span class='symbole-alt2' style=\"font-family: 'Arial', serif;\">ש°</span> = formation, &emsp; &emsp; &emsp; <img src=\"trans.svg\" class='sym-bigger1'><span class='symbole-alt2' style=\"font-family: 'Arial', serif;\">ש°</span> = transformation, <span style=\"font-family: 'Cambria Math', serif;\">con</span><span class='symbole-alt2' style=\"font-family: 'Arial', serif;\">ש°</span> = conformation, <span class='symbole-alt2' style=\"font-family: 'Arial', serif;\">ש</span><span style=\"font-family: 'Cambria Math', serif;\">ul</span><span class='symbole-alt2'>°</span> = formulation",
+    "exemple": "<img src=\"forme.svg\" style='height: 12px; vertical-align: -0.0em;'><span class='symbole-alt2' style=\"font-family: 'Arial', serif;\">°</span> = formation, &emsp; &emsp; &emsp; <span style='font-size: 20px; vertical-align: -0.05em;'>𐤈</span><img src=\"forme.svg\" style='height: 12px; vertical-align: -0.0em;'><span class='symbole-alt2' style=\"font-family: 'Arial', serif;\">°</span> = transformation, <span style=\"font-family: 'Cambria Math', serif;\">con</span><img src=\"forme.svg\" style='height: 12px; vertical-align: -0.0em;'><span class='symbole-alt2' style=\"font-family: 'Arial', serif;\">°</span> = conformation, <img src=\"forme.svg\" style='height: 12px; vertical-align: -0.0em;'><span style=\"font-family: 'Cambria Math', serif;\">ul</span><span class='symbole-alt2'>°</span> = formulation",
     "anecdote": "Très utile. C’est la lettre Shin de l’alphabet hébreu qui correspond au S latin. La lettre peut se prononcer « sh » comme « shape » = « forme » en anglais. Ce symbole a la même topologie à 3 branches que la lettre F, donc on peut le voir comme un F très déformé.",
     "alphabet": "Alphabet hébreu"
   },
@@ -903,7 +915,7 @@
     "type": "Mot",
     "origine": "Symbole inventé",
     "theme": "Biologie moléculaire et biochimie",
-    "exemple": "<img src=\"phosphoryle.svg\" class='sym-smaller-upper'><span class='symbole-alt2'>°</span> = phosphorylation, &emsp; <img src=\"trans.svg\" class='sym-bigger1'><img src=\"phosphoryle.svg\" class='sym-smaller-upper'><span class='symbole-alt2'>°</span> = transphosphorylation",
+    "exemple": "<img src=\"phosphoryle.svg\" class='sym-smaller-upper'><span class='symbole-alt2'>°</span> = phosphorylation, &emsp; <span style='font-size: 20px; vertical-align: -0.05em;'>𐤈</span><img src=\"phosphoryle.svg\" class='sym-smaller-upper'><span class='symbole-alt2'>°</span> = transphosphorylation",
     "anecdote": "C’est un mélange entre un P inversé pour phosphoryle et un F pour le son du ph de phosphoryle.",
     "alphabet": "Inventé par moi"
   },
@@ -1029,13 +1041,13 @@
     "alphabet": "Mathématiques"
   },
   {
-    "visuel": "<img src=\"caractere.svg\">",
+    "visuel": "<img src=\"caractere.svg\" style='height: 18px;'>",
     "signification": "caractère",
     "utilite": 8,
     "type": "Mot",
     "origine": "Symbole repris mais signification inventée",
     "theme": "Divers ou multi-sens",
-    "exemple": "<img src=\"caractere.svg\"><span style=\"font-family: 'Cambria Math', serif;\">iq</span> = caractéristique, &emsp; &emsp; <img src=\"caractere.svg\"><span class='symbole-alt2'>°</span> = caractérisation",
+    "exemple": "<img src=\"caractere.svg\" style='height: 16px;'><span style=\"font-family: 'Cambria Math', serif;\">iq</span> = caractéristique, &emsp; &emsp; <img src=\"caractere.svg\" style='height: 16px;'><span class='symbole-alt2'>°</span> = caractérisation",
     "anecdote": "C’est la lettre Kaf de l’alphabet phénicien qui correspond au K latin comme caractère. On dirait un K inversé.",
     "alphabet": "Alphabet phénicien"
   },
@@ -1073,7 +1085,7 @@
     "alphabet": "Autre origine"
   },
   {
-    "visuel": "⚠&#xFE0E",
+    "visuel": "<img src=\"danger.svg\" style='height: 20px;'>",
     "signification": "attention / danger",
     "utilite": 4,
     "type": "Mot",
@@ -1101,7 +1113,7 @@
     "type": "Mot",
     "origine": "Symbole et signification repris",
     "theme": "Divers ou multi-sens",
-    "exemple": "<span class='symbole-alt2'>ℂ П</span><span style=\"font-family: 'Cambria Math', serif;\">iq</span> = complexe protéique",
+    "exemple": "<span class='symbole-alt2'>ℂ</span> <img src=\"proteine.svg\" style='height: 16px; vertical-align: -0.03em;'>&thinsp;<span style=\"font-family: 'Cambria Math', serif;\">iq</span> = complexe protéique",
     "anecdote": "Le symbole correspondant en maths",
     "alphabet": "Mathématiques"
   },
@@ -1139,7 +1151,7 @@
     "alphabet": "Mathématiques"
   },
   {
-    "visuel": "𐤀",
+    "visuel": "<img src=\"animal.svg\" style='height: 18px;'>",
     "signification": "animal",
     "utilite": 7,
     "type": "Mot",
@@ -1172,7 +1184,7 @@
     "alphabet": "Autre origine"
   },
   {
-    "visuel": "<img src=\"fibrille_inverse.svg\">",
+    "visuel": "<img src=\"fibrille.svg\" style='height: 18px;'>",
     "signification": "fibrille",
     "utilite": 10,
     "type": "Mot",
@@ -1194,35 +1206,35 @@
     "alphabet": "Tifinagh / alphabet berbère"
   },
   {
-    "visuel": "✝&#xFE0E",
+    "visuel": "<img src=\"mort.svg\" style='height: 18px;'>",
     "signification": "mort",
     "utilite": 9,
     "type": "Mot",
     "origine": "Symbole et signification repris",
     "theme": "Physiologie et biologie des organismes",
-    "exemple": "<span class='symbole-alt2'>✝</span><sup>T</sup> = mortalité",
+    "exemple": "<img src=\"mort.svg\" style='height: 18px;'><sup>T</sup> = mortalité",
     "anecdote": "C’est la croix catholique que l’on met sur les tombes des morts.",
     "alphabet": "Autre origine"
   },
   {
-    "visuel": "↗&#xFE0E",
+    "visuel": "<img src=\"augmente.svg\" style='height: 14px;'>",
     "signification": "augmente",
     "utilite": 3.8,
     "type": "Mot",
     "origine": "Symbole et signification repris",
     "theme": "Logique et mathématiques",
-    "exemple": "<span class='symbole-alt2'>↗°</span> = augmentation, &emsp; <span class='symbole-alt2'>↗</span><span style=\"font-family: 'Cambria Math', serif;\">ce</span> = croissance",
+    "exemple": "<img src=\"augmente.svg\" style='height: 14px;'><span class='symbole-alt2'>°</span> = augmentation, &emsp; <img src=\"augmente.svg\" style='height: 14px;'><span style=\"font-family: 'Cambria Math', serif;\">ce</span> = croissance",
     "anecdote": "Une flèche qui monte.",
     "alphabet": "Autre origine"
   },
   {
-    "visuel": "↘&#xFE0E",
+    "visuel": "<img src=\"diminue.svg\" style='height: 14px;'>",
     "signification": "diminue",
     "utilite": 3.85,
     "type": "Mot",
     "origine": "Symbole et signification repris",
     "theme": "Logique et mathématiques",
-    "exemple": "<span class='symbole-alt2'>↘°</span> = diminution",
+    "exemple": "<img src=\"diminue.svg\" style='height: 14px;'><span class='symbole-alt2'>°</span> = diminution",
     "anecdote": "Une flèche qui descent.",
     "alphabet": "Autre origine"
   },
@@ -1233,7 +1245,7 @@
     "type": "Mot",
     "origine": "Symbole et signification repris",
     "theme": "Logique et mathématiques",
-    "exemple": "<span class='symbole-alt2'>↗A ⇒ ↘B</span> : si A augmente, alors B diminue",
+    "exemple": "<img src=\"augmente.svg\" style='height: 14px; vertical-align: 0.0em;'><span class='symbole-alt2'> A ⇒</span> <img src=\"diminue.svg\" style='height: 14px; vertical-align: 0.0em;'><span class='symbole-alt2'> B</span> : si A augmente, alors B diminue",
     "anecdote": "Le symbole correspondant en maths.",
     "alphabet": "Mathématiques"
   },
@@ -1436,7 +1448,7 @@
     "alphabet": "Inventé par moi"
   },
   {
-    "visuel": "♂&#xFE0E",
+    "visuel": "<img src=\"homme.svg\" style='height: 17px;'>",
     "signification": "homme / mâle",
     "utilite": 7.1,
     "type": "Mot",
@@ -1447,7 +1459,7 @@
     "alphabet": "Biologie"
   },
   {
-    "visuel": "♀&#xFE0E",
+    "visuel": "<img src=\"femme.svg\" style='height: 20px;'>",
     "signification": "femme / femelle",
     "utilite": 7.2,
     "type": "Mot",
@@ -1608,7 +1620,9 @@
       const contenu = document.getElementById('contenu-remarque');
       const fleche = document.getElementById('fleche-remarque');
       const estOuvert = contenu.classList.toggle('ouvert');
-      fleche.textContent = estOuvert ? '▼' : '▶';
+      fleche.style.display = 'inline-block';
+       fleche.style.transition = 'transform 0.1s';
+              fleche.style.transform = estOuvert ? 'rotate(90deg)' : 'rotate(0deg)';
     }
 
     function choisirTri(mode) {
@@ -1711,6 +1725,12 @@
       return valeursDistinctes.size;
     }
 
+    function formaterExemples(htmlExemple) {
+  	if (!htmlExemple) return "";
+ 	 // Remplace chaque virgule (et les espaces/&emsp; qui la suivent) par une virgule + un <br> dédié
+ 	 return htmlExemple.replace(/,(?:\s|&emsp;|&nbsp;|&thinsp;)*/g, ", <br class='sep-exemple'>");
+          }
+
     function afficherTableau() {
       const tbody = document.getElementById('corps-tableau');
       tbody.innerHTML = '';
@@ -1753,13 +1773,13 @@
         });
 
         const tr = document.createElement('tr');
-        	tr.innerHTML = `
-         	 <td class="symbole">${item.visuel}</td>
-      	    <td>${item.signification}</td>
-       	   <td><div class="cellule-compacte">${item.anecdote || ""}</div></td>
-      	    <td><div class="cellule-compacte">${item.exemple || ""}</div></td>
-     	   `;
-        tbody.appendChild(tr);
+	tr.innerHTML = `
+  	<td class="symbole">${item.visuel}</td>
+ 	 <td>${item.signification}</td>
+	  <td><div class="cellule-compacte">${item.anecdote || ""}</div></td>
+	  <td><div class="cellule-compacte">${formaterExemples(item.exemple)}</div></td>
+	`;
+	tbody.appendChild(tr);
       });
     }
 

@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   width="12.861657mm"
+   height="12.82455mm"
+   viewBox="0 0 12.861657 12.82455"
+   version="1.1"
+   id="svg1"
+   inkscape:version="1.4.4 (dcaf3e7, 2026-05-05)"
+   sodipodi:docname="augmente.svg"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview1"
+     pagecolor="#505050"
+     bordercolor="#eeeeee"
+     borderopacity="1"
+     inkscape:showpageshadow="0"
+     inkscape:pageopacity="0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#505050"
+     inkscape:document-units="mm"
+     inkscape:zoom="5.5090348"
+     inkscape:cx="40.29744"
+     inkscape:cy="26.41116"
+     inkscape:window-width="1920"
+     inkscape:window-height="991"
+     inkscape:window-x="-9"
+     inkscape:window-y="-9"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="layer1" />
+  <defs
+     id="defs1" />
+  <g
+     inkscape:label="Calque 1"
+     inkscape:groupmode="layer"
+     id="layer1"
+     transform="translate(-94.303253,-119.50855)">
+    <path
+       style="font-size:25.352px;font-family:'Segoe UI';-inkscape-font-specification:'Segoe UI';stroke-width:0.5;stroke-linejoin:bevel;paint-order:markers stroke fill"
+       d="m 94.303253,131.16948 10.373527,-10.37352 h -2.07966 l -1.28741,-1.28741 5.6943,0.099 0.0619,0.0495 0.099,5.70667 -1.29979,-1.29978 v -2.12917 L 95.479249,132.3331 Z"
+       id="text1"
+       aria-label="↗︎" />
+  </g>
+</svg>

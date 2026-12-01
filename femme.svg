@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   width="11.636169mm"
+   height="18.04845mm"
+   viewBox="0 0 11.636169 18.04845"
+   version="1.1"
+   id="svg1"
+   inkscape:version="1.4.4 (dcaf3e7, 2026-05-05)"
+   sodipodi:docname="femme.svg"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview1"
+     pagecolor="#505050"
+     bordercolor="#eeeeee"
+     borderopacity="1"
+     inkscape:showpageshadow="0"
+     inkscape:pageopacity="0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#505050"
+     inkscape:document-units="mm"
+     inkscape:zoom="3.8954759"
+     inkscape:cx="15.402483"
+     inkscape:cy="33.5004"
+     inkscape:window-width="1920"
+     inkscape:window-height="991"
+     inkscape:window-x="-9"
+     inkscape:window-y="-9"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="layer1" />
+  <defs
+     id="defs1" />
+  <g
+     inkscape:label="Calque 1"
+     inkscape:groupmode="layer"
+     id="layer1"
+     transform="translate(-94.912641,-120.26979)">
+    <path
+       style="font-size:25.352px;font-family:'Segoe UI';-inkscape-font-specification:'Segoe UI';stroke-width:0.5;stroke-linejoin:bevel;paint-order:markers stroke fill"
+       d="m 104.33299,135.55774 h -2.7605 v 2.7605 h -1.646393 v -2.7605 h -2.772874 v -1.65877 h 2.772874 v -2.24058 q -1.039828,-0.14855 -1.955867,-0.64371 -0.916039,-0.50753 -1.596879,-1.26265 -0.680839,-0.75511 -1.076964,-1.72066 -0.383746,-0.96556 -0.383746,-2.04252 0,-1.176 0.458019,-2.21583 0.470399,-1.03983 1.262649,-1.8197 0.792249,-0.77987 1.844456,-1.22551 1.064586,-0.45802 2.240585,-0.45802 1.17599,0 2.2282,0.45802 1.06459,0.44564 1.85684,1.22551 0.80463,0.77987 1.27502,1.8197 0.4704,1.03983 0.4704,2.21583 0,1.07696 -0.39612,2.04252 -0.38375,0.95317 -1.06459,1.70829 -0.66846,0.75511 -1.57212,1.26264 -0.90366,0.49516 -1.94349,0.64371 v 2.25296 h 2.7605 z m -7.687303,-9.56889 q 0,0.89128 0.309473,1.64639 0.321852,0.75511 0.866523,1.31217 0.557051,0.55705 1.299786,0.86652 0.742734,0.30947 1.596881,0.30947 0.85414,0 1.59688,-0.30947 0.75511,-0.30947 1.29978,-0.86652 0.55705,-0.55706 0.8789,-1.31217 0.32186,-0.75511 0.32186,-1.64639 0,-0.89128 -0.32186,-1.6464 -0.32185,-0.75511 -0.8789,-1.31216 -0.54467,-0.55705 -1.29978,-0.86652 -0.74274,-0.30948 -1.59688,-0.30948 -0.854147,0 -1.596881,0.30948 -0.742735,0.30947 -1.299786,0.86652 -0.544671,0.55705 -0.866523,1.31216 -0.309473,0.75512 -0.309473,1.6464 z"
+       id="text1"
+       aria-label="♀︎" />
+  </g>
+</svg>

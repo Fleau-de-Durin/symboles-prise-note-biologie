@@ -8,7 +8,7 @@
    version="1.1"
    id="svg1"
    inkscape:version="1.4.4 (dcaf3e7, 2026-05-05)"
-   sodipodi:docname="cristal.svg"
+   sodipodi:docname="positif.svg"
    xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
    xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
    xmlns="http://www.w3.org/2000/svg"
@@ -31,7 +31,8 @@
      inkscape:window-x="-9"
      inkscape:window-y="-9"
      inkscape:window-maximized="1"
-     inkscape:current-layer="layer1" />
+     inkscape:current-layer="layer1"
+     showgrid="false" />
   <defs
      id="defs1" />
   <g
@@ -46,17 +47,11 @@
        cy="120.08375"
        rx="6.724"
        ry="6.7581062" />
-    <text
-       xml:space="preserve"
-       style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:11.7737px;font-family:Verdana;-inkscape-font-specification:Verdana;writing-mode:lr-tb;direction:ltr;fill:#000000;fill-opacity:1;stroke:#000000;stroke-width:1.07275;stroke-linecap:round;stroke-linejoin:miter;stroke-dasharray:none;stroke-opacity:1"
-       x="84.401001"
-       y="127.38663"
+    <path
+       d="m 92.828854,124.09827 h -3.133137 v 3.13314 h -0.954314 v -3.13314 h -3.133138 v -0.91982 h 3.133138 v -3.13314 h 0.954314 v 3.13314 h 3.133137 z"
        id="text6"
-       transform="scale(1.0296481,0.97120559)"><tspan
-         sodipodi:role="line"
-         id="tspan6"
-         style="fill:#000000;fill-opacity:1;stroke:#000000;stroke-width:1.07275;stroke-opacity:1"
-         x="84.401001"
-         y="127.38663">+</tspan></text>
+       style="font-size:11.7737px;font-family:Verdana;-inkscape-font-specification:Verdana;stroke:#000000;stroke-width:1.07275;stroke-linecap:round"
+       transform="scale(1.0296481,0.97120559)"
+       aria-label="+" />
   </g>
 </svg>

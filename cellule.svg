@@ -31,7 +31,8 @@
      inkscape:window-x="-9"
      inkscape:window-y="-9"
      inkscape:window-maximized="1"
-     inkscape:current-layer="layer1" />
+     inkscape:current-layer="layer1"
+     showgrid="false" />
   <defs
      id="defs1" />
   <g
@@ -39,17 +40,11 @@
      inkscape:groupmode="layer"
      id="layer1"
      transform="translate(-68.71933,-100.97006)">
-    <text
-       xml:space="preserve"
-       style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:19.7556px;font-family:Verdana;-inkscape-font-specification:Verdana;writing-mode:lr-tb;direction:ltr;fill:#000000;stroke:#000000;stroke-width:0;stroke-linecap:round;stroke-dasharray:none"
-       x="68.00647"
-       y="115.2652"
-       id="text1"><tspan
-         sodipodi:role="line"
-         id="tspan1"
-         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-family:Verdana;-inkscape-font-specification:Verdana;stroke-width:0;stroke-dasharray:none"
-         x="68.00647"
-         y="115.2652">c</tspan></text>
+    <path
+       d="m 77.758868,114.58996 q -0.906751,0.43408 -1.726686,0.67524 -0.810288,0.24115 -1.726686,0.24115 -1.1672,0 -2.141476,-0.33762 -0.974275,-0.34726 -1.668808,-1.04179 -0.704179,-0.69454 -1.09003,-1.75563 -0.385852,-1.06109 -0.385852,-2.4791 0,-2.64308 1.446943,-4.1479 1.45659,-1.50482 3.839223,-1.50482 0.926044,0 1.813503,0.26045 0.897105,0.26045 1.639869,0.63665 v 2.01608 h -0.09646 q -0.829581,-0.6463 -1.717039,-0.99357 -0.877813,-0.34727 -1.71704,-0.34727 -1.543406,0 -2.440511,1.0418 -0.887459,1.03216 -0.887459,3.03858 0,1.94856 0.868166,3 0.877813,1.0418 2.459804,1.0418 0.549839,0 1.11897,-0.14469 0.569131,-0.1447 1.022506,-0.37621 0.395498,-0.20257 0.742765,-0.42444 0.347266,-0.23151 0.549838,-0.39549 h 0.09646 z"
+       id="text1"
+       style="font-size:19.7556px;font-family:Verdana;-inkscape-font-specification:Verdana;stroke:#000000;stroke-width:0;stroke-linecap:round"
+       aria-label="c" />
     <path
        style="fill:#000000;stroke:#000000;stroke-width:1.6;stroke-linecap:square;stroke-dasharray:none"
        d="m 74.171915,101.92006 v 15.88666"

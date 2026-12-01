@@ -7,7 +7,7 @@
    viewBox="0 0 11.614209 14.169613"
    version="1.1"
    id="svg1"
-   sodipodi:docname="reel.svg"
+   sodipodi:docname="probabilite.svg"
    inkscape:version="1.4.4 (dcaf3e7, 2026-05-05)"
    xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
    xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
@@ -31,7 +31,8 @@
      inkscape:window-x="-9"
      inkscape:window-y="-9"
      inkscape:window-maximized="1"
-     inkscape:current-layer="layer1" />
+     inkscape:current-layer="layer1"
+     showgrid="false" />
   <defs
      id="defs1" />
   <g
@@ -39,17 +40,11 @@
      inkscape:groupmode="layer"
      id="layer1"
      transform="translate(-87.768827,-119.56617)">
-    <text
-       xml:space="preserve"
-       style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:condensed;font-size:19.7556px;font-family:Arial;-inkscape-font-specification:'Arial Condensed';writing-mode:lr-tb;direction:ltr;fill:#000000;stroke-width:0.926042;stroke-linecap:round;stroke-linejoin:round"
-       x="89.283371"
-       y="133.70763"
-       id="text1"><tspan
-         sodipodi:role="line"
-         id="tspan1"
-         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:condensed;font-family:Arial;-inkscape-font-specification:'Arial Condensed';stroke-width:0.926042"
-         x="89.283371"
-         y="133.70763">P</tspan></text>
+    <path
+       d="m 90.537389,133.70763 v -14.14146 h 4.369768 q 1.543407,0 2.276525,0.27009 1.003214,0.36656 1.601284,1.36013 0.59807,0.99357 0.59807,2.44051 0,1.90997 -0.974276,3.11575 -0.974275,1.20579 -3.366554,1.20579 h -2.971057 v 5.74919 z m 1.53376,-7.418 h 2.999995 q 1.418005,0 2.073953,-0.63666 0.655947,-0.6463 0.655947,-1.9389 0,-0.83923 -0.327974,-1.4373 -0.318327,-0.59807 -0.781349,-0.81993 -0.453376,-0.22187 -1.649515,-0.22187 h -2.971057 z"
+       id="text1"
+       style="font-stretch:condensed;font-size:19.7556px;font-family:Arial;-inkscape-font-specification:'Arial Condensed';stroke-width:0.926042;stroke-linecap:round;stroke-linejoin:round"
+       aria-label="P" />
     <text
        xml:space="preserve"
        style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:19.7203px;font-family:Arial;-inkscape-font-specification:Arial;writing-mode:lr-tb;direction:ltr;fill:#000000;stroke-width:0.924384;stroke-linecap:round;stroke-linejoin:round"
