@@ -162,20 +162,30 @@
 
     /* Texte de la 2e colonne (Signification) en gras */
     tbody tr:not([class^="groupe-"]) td:nth-child(2) {
- 	 font-weight: bold;
-	}
-    /* Au survol de la ligne : affiche tout le texte et surligne légèrement la ligne */
-    tbody tr:not([class^="groupe-"]):hover {
+      font-weight: bold;
+    }
+
+    /* Ligne active (pilotée par le JS avec le délai de 0,1s) */
+    tbody tr:not([class^="groupe-"]).ligne-survolee {
       background-color: #f1f5f9;
     }
-    tbody tr:hover .cellule-compacte {
+    tbody tr.ligne-survolee .cellule-compacte {
       white-space: normal;
       overflow: visible;
     }
+    tbody tr.ligne-survolee .cellule-compacte br.sep-exemple {
+      display: inline;
+    }
+
+    /* Mode "Déplier toutes les lignes" coché */
     table.tout-deplie tbody tr:not([class^="groupe-"]) .cellule-compacte {
-  white-space: normal;
-  overflow: visible;
-}
+      white-space: normal;
+      overflow: visible;
+    }
+    table.tout-deplie tbody tr:not([class^="groupe-"]) .cellule-compacte br.sep-exemple {
+      display: inline;
+    }
+
     /* Apparence des symboles texte dans la 1ère colonne */
     td.symbole {
       text-align: center;
@@ -1782,6 +1792,8 @@
 	`;
 	tbody.appendChild(tr);
       });
+
+	initialiserSurvolProgressif();
     }
 
     function basculerToutDeplier() {
@@ -1931,6 +1943,99 @@
     activerModeEditionSiDemande();
     choisirTri(triActuel);
     mettreAJourBoutonsCategories();
+
+    // Sortie par le bas => ligne suivante immédiate, puis après 100 ms ouverture de la ligne à la position du curseur
+    let ligneSurvoleeActuelle = null;
+    let timerSortieBas = null;
+    let verrouSortieBas = false;
+    let dernierX = null;
+    let dernierY = null;
+
+    function definirLigneSurvolee(tr) {
+      if (ligneSurvoleeActuelle && ligneSurvoleeActuelle !== tr) {
+        ligneSurvoleeActuelle.classList.remove('ligne-survolee');
+      }
+      ligneSurvoleeActuelle = tr || null;
+      if (ligneSurvoleeActuelle) {
+        ligneSurvoleeActuelle.classList.add('ligne-survolee');
+      }
+    }
+
+    function trouverLigneSymboleSuivante(tr) {
+      let suivant = tr ? tr.nextElementSibling : null;
+      while (suivant) {
+        if (!suivant.matches('[class^="groupe-"]')) {
+          return suivant;
+        }
+        suivant = suivant.nextElementSibling;
+      }
+      return null;
+    }
+
+    function trouverLigneSousPoint(x, y) {
+      if (x === null || y === null) return null;
+      const el = document.elementFromPoint(x, y);
+      if (!el) return null;
+      const tr = el.closest('tbody tr');
+      if (!tr || tr.matches('[class^="groupe-"]')) return null;
+      return tr;
+    }
+
+    function initialiserSurvolProgressif() {
+      const tbody = document.getElementById('corps-tableau');
+      if (!tbody) return;
+
+      if (!tbody.dataset.survolGlobalInit) {
+        tbody.dataset.survolGlobalInit = '1';
+
+        document.addEventListener('mousemove', (e) => {
+          dernierX = e.clientX;
+          dernierY = e.clientY;
+        });
+
+        tbody.addEventListener('mousemove', (e) => {
+          if (verrouSortieBas) return;
+          const trSousSouris = trouverLigneSousPoint(e.clientX, e.clientY);
+          definirLigneSurvolee(trSousSouris);
+        });
+
+        tbody.addEventListener('mouseleave', () => {
+          if (!verrouSortieBas) {
+            definirLigneSurvolee(null);
+          }
+        });
+      }
+
+      const lignes = tbody.querySelectorAll('tr:not([class^="groupe-"])');
+      lignes.forEach((tr) => {
+        tr.addEventListener('mouseleave', (e) => {
+          if (tr !== ligneSurvoleeActuelle) return;
+
+          const rect = tr.getBoundingClientRect();
+          const sortieParLeBas = e.clientY >= rect.bottom - 1;
+          const ligneSuivante = trouverLigneSymboleSuivante(tr);
+
+          if (sortieParLeBas && ligneSuivante) {
+            const xAuMomentDeLaSortie = e.clientX;
+            const yAuMomentDeLaSortie = e.clientY;
+
+            definirLigneSurvolee(ligneSuivante);
+            verrouSortieBas = true;
+            clearTimeout(timerSortieBas);
+
+            timerSortieBas = setTimeout(() => {
+              verrouSortieBas = false;
+              const cible = trouverLigneSousPoint(xAuMomentDeLaSortie, yAuMomentDeLaSortie)
+                || trouverLigneSousPoint(dernierX, dernierY);
+              if (cible) {
+                definirLigneSurvolee(cible);
+              }
+            }, 100);
+          }
+        });
+      });
+    }
+
   </script>
 </body>
 </html>
